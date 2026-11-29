@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Chewdown Pop Quiz</title>
+<style>html{color-scheme:light}body{margin:0}*{box-sizing:border-box}</style>
+
+<style>
+/* Layout: one narrow card, like the email. Start view = the quiz; #iNNN-qN-x = the result for that tap. */
+:root{
+  --bg:#f3efe6; --card:#ffffff; --navy:#2b2d6e; --navy2:#3a3d85; --mustard:#ffc845;
+  --cream:#fbf3e2; --tomato:#e2513b; --ink:#1f2430; --muted:#6b6458; --line:#e6dccb;
+  --on-navy:#ffffff; --choice:#ffffff; --choice-ink:#2b2d6e; --wrong:#c23a25; --btn:#2b2d6e; --btn-ink:#ffffff;
+  --serif:Georgia,Charter,'Bitstream Charter',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#15162b; --card:#1d1f3d; --navy:#2b2d6e; --navy2:#3a3d85; --cream:#2a2b4a; --ink:#f1ece2;
+  --muted:#b9b1a3; --line:#3a3c63; --tomato:#ff7a63; --choice:#f6f1e7; --btn:#ffc845; --btn-ink:#2b2d6e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15162b; --card:#1d1f3d; --navy:#2b2d6e; --navy2:#3a3d85; --cream:#2a2b4a; --ink:#f1ece2;
+  --muted:#b9b1a3; --line:#3a3c63; --tomato:#ff7a63; --choice:#f6f1e7; --btn:#ffc845; --btn-ink:#2b2d6e; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px}
+.wrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.brand{font-family:var(--serif);font-style:italic;font-weight:700;color:var(--ink);font-size:15px;opacity:.85}
+.brand b{color:var(--tomato);font-style:normal;font-family:var(--sans);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;margin-left:6px}
+.quiz{background:var(--navy);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px;color:var(--on-navy)}
+.quiz h1{margin:0;font-family:var(--serif);font-style:italic;font-weight:700;font-size:24px;text-wrap:balance}
+.q{background:var(--navy2);border-radius:12px;padding:13px;display:flex;flex-direction:column;gap:8px}
+.q p{margin:0;font-size:15px;line-height:22px}
+.q p b{color:var(--mustard)}
+.choice{display:block;text-decoration:none;background:var(--choice);color:var(--choice-ink);border-radius:10px;padding:10px 12px;font-weight:700;font-size:14px;line-height:20px}
+.choice span{color:var(--tomato);margin-right:6px}
+.choice:hover,.choice:focus-visible{outline:3px solid var(--mustard);outline-offset:1px}
+.note{font-size:12px;color:var(--muted);text-align:center;margin:0}
+.result{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.verdict{padding:18px;display:flex;align-items:center;gap:12px}
+.verdict.ok{background:var(--navy);color:var(--on-navy)}
+.verdict.no{background:var(--wrong);color:#fff}
+.mark{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:800;flex:none}
+.ok .mark{background:var(--mustard);color:var(--navy)}
+.no .mark{background:#fff;color:#c23a25}
+.verdict h2{margin:0;font-family:var(--serif);font-style:italic;font-size:26px}
+.body{padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.body .qtext{margin:0;color:var(--muted);font-size:14px}
+.answer{background:var(--cream);border-radius:10px;padding:12px}
+.answer p{margin:0}
+.answer .lbl{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--tomato);margin-bottom:4px}
+.picked{font-size:13px;color:var(--muted);margin:0}
+.next{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:14px;border-radius:999px;padding:9px 16px;background:var(--btn);color:var(--btn-ink)}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+.finale{background:var(--navy);color:var(--on-navy);border-radius:16px;padding:22px 18px;display:flex;flex-direction:column;gap:16px;text-align:center}
+.finale .kicker{margin:0;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--mustard)}
+.finale .score{margin:0;font-family:var(--serif);font-style:italic;font-weight:700;font-size:64px;line-height:1;font-variant-numeric:tabular-nums}
+.finale .line{margin:0;font-family:var(--serif);font-style:italic;font-size:20px}
+.ticks{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.tick{font-size:13px;font-weight:700;border-radius:999px;padding:5px 12px;background:var(--navy2)}
+.tick.ok b{color:var(--mustard)} .tick.no b{color:#ff9a87}
+.streak{background:var(--card);color:var(--ink);border-radius:14px;padding:14px;display:flex;align-items:center;gap:14px;text-align:left}
+.streak .num{width:56px;height:56px;border-radius:50%;background:var(--mustard);color:#2b2d6e;display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-weight:700;font-size:28px;flex:none;font-variant-numeric:tabular-nums}
+.streak p{margin:0}
+.streak .t{font-weight:800;font-size:16px}
+.streak .s{font-size:13px;color:var(--muted)}
+.finale .btn{align-self:center;background:var(--mustard);color:#2b2d6e}
+.finale .missing{margin:0;font-size:13px;color:#d9d7f0}
+.finale .missing a{color:var(--mustard)}
+.foot{font-size:11px;color:var(--muted);text-align:center;margin:0}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="brand">The Chewdown <b id="issueTag">Pop quiz</b></div>
+  <div id="view"></div>
+  <p class="foot">The Chewdown is for educational purposes only and is not financial, investment, legal or tax advice.</p>
+</div>
+
+<script>
+/* QUIZ DATA. Each weekday run adds its issue here. Link from the email: <page>#i<NNN>-q<N>-<a|b|c> */
+const QUIZZES = {
+  "003": {
+    topic: "Franchising",
+    questions: [
+      { q: "A franchised McDonald's sells $1M of food this year. How much of that is McDonald's revenue?",
+        choices: { a: "The full $1M", b: "Only the rent, royalties and fees the owner pays it", c: "Nothing, it all stays with the owner" },
+        correct: "b",
+        why: "McDonald's books only what the franchisee pays it: rent, royalties and fees. The $1M is the franchisee's revenue." },
+      { q: "Why might a brand still run some stores itself?",
+        choices: { a: "The law makes it run at least a few", b: "Running stores costs less than collecting royalties", c: "It keeps the full sales and gets a place to test new items" },
+        correct: "c",
+        why: "Its own stores book every sale and let it test menu items and equipment before franchisees roll them out. (Our list, not McDonald's.)" }
+    ]
+  }
+};
+const LATEST = "003";
+
+const view = document.getElementById('view');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function quizView(id){
+  const z = QUIZZES[id];
+  document.getElementById('issueTag').textContent = 'No. ' + id + ' · ' + z.topic;
+  view.innerHTML = '<section class="quiz"><h1>Pop quiz</h1>' + z.questions.map((x,i) =>
+    '<div class="q"><p><b>Q' + (i+1) + '.</b> ' + esc(x.q) + '</p>' +
+    Object.entries(x.choices).map(([k,v]) => '<a class="choice" href="#i' + id + '-q' + (i+1) + '-' + k + '"><span>' + k.toUpperCase() + '</span>' + esc(v) + '</a>').join('') +
+    '</div>').join('') + '<p class="note" style="color:#c9c6e6">Tap an answer to check it.</p></section>';
+}
+
+function resultView(id, qi, pick){
+  const z = QUIZZES[id], x = z.questions[qi];
+  const ok = pick === x.correct;
+  document.getElementById('issueTag').textContent = 'No. ' + id + ' · ' + z.topic;
+  const other = qi + 1 < z.questions.length ? qi + 1 : null;
+  view.innerHTML = '<section class="result">' +
+    '<div class="verdict ' + (ok ? 'ok' : 'no') + '"><div class="mark">' + (ok ? '&#10003;' : '&#10007;') + '</div><h2>' + (ok ? 'Correct' : 'Not quite') + '</h2></div>' +
+    '<div class="body"><p class="qtext"><b>Q' + (qi+1) + '.</b> ' + esc(x.q) + '</p>' +
+    (ok ? '' : '<p class="picked">You picked ' + pick.toUpperCase() + ': ' + esc(x.choices[pick]) + '</p>') +
+    '<div class="answer"><p class="lbl">Answer: ' + x.correct.toUpperCase() + '</p><p><b>' + esc(x.choices[x.correct]) + '.</b> ' + esc(x.why) + '</p></div>' +
+    '<div class="next">' + (other !== null ? '<a class="btn" href="#i' + id + '-q' + (other+1) + '">On to Q' + (other+1) + '</a>' : '<a class="btn" href="#i' + id + '-done">See your score</a>') +
+    '</div></div></section>';
+}
+
+function oneQuestion(id, qi){
+  const z = QUIZZES[id], x = z.questions[qi];
+  document.getElementById('issueTag').textContent = 'No. ' + id + ' · ' + z.topic;
+  view.innerHTML = '<section class="quiz"><h1>Q' + (qi+1) + '</h1><div class="q"><p>' + esc(x.q) + '</p>' +
+    Object.entries(x.choices).map(([k,v]) => '<a class="choice" href="#i' + id + '-q' + (qi+1) + '-' + k + '"><span>' + k.toUpperCase() + '</span>' + esc(v) + '</a>').join('') + '</div></section>';
+}
+
+/* Per-reader memory, kept only in this reader's browser. First tap on each question counts. */
+const KEY = 'chewdown-quiz-v1';
+let mem = { answers: {}, best: 0 };
+try { const raw = localStorage.getItem(KEY); if (raw) mem = Object.assign(mem, JSON.parse(raw)); } catch (e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} }
+function record(id, qi, pick){
+  const a = mem.answers[id] = mem.answers[id] || {};
+  if (!a[qi + 1]) { a[qi + 1] = pick; save(); }
+}
+function complete(id){ const a = mem.answers[id] || {}; return QUIZZES[id].questions.every((_, i) => a[i + 1]); }
+function streakAt(id){
+  const ids = Object.keys(QUIZZES).sort();
+  let n = 0;
+  for (let i = ids.indexOf(id); i >= 0 && complete(ids[i]); i--) n++;
+  return n;
+}
+
+function finaleView(id){
+  const z = QUIZZES[id], a = mem.answers[id] || {};
+  document.getElementById('issueTag').textContent = 'No. ' + id + ' · ' + z.topic;
+  const total = z.questions.length;
+  const right = z.questions.filter((x, i) => a[i + 1] === x.correct).length;
+  const missing = z.questions.map((_, i) => i + 1).filter(n => !a[n]);
+  const line = right === total ? 'Clean plate.' : right === 0 ? 'Tomorrow is a new bite.' : 'Half chewed. Not bad.';
+  const streak = streakAt(id);
+  if (streak > (mem.best || 0)) { mem.best = streak; save(); }
+  const ticks = z.questions.map((x, i) => {
+    const p = a[i + 1], ok = p === x.correct;
+    return '<span class="tick ' + (p ? (ok ? 'ok' : 'no') : '') + '">Q' + (i + 1) + ' <b>' + (p ? (ok ? '&#10003;' : '&#10007;') : '&ndash;') + '</b></span>';
+  }).join('');
+  view.innerHTML = '<section class="finale">' +
+    '<p class="kicker">Your score</p>' +
+    '<p class="score">' + right + '/' + total + '</p>' +
+    '<p class="line">' + line + '</p>' +
+    '<div class="ticks">' + ticks + '</div>' +
+    (missing.length ? '<p class="missing">You skipped ' + missing.map(n => '<a href="#i' + id + '-q' + n + '">Q' + n + '</a>').join(', ') + '. Answer it to count toward your streak.</p>' : '') +
+    '<div class="streak"><div class="num">' + streak + '</div><div><p class="t">' + (streak === 1 ? 'issue' : 'issues') + ' in a row</p>' +
+    '<p class="s">Finish every quiz to keep it going. Best so far: ' + Math.max(mem.best || 0, streak) + '.</p></div></div>' +
+    '<p class="missing">Next bite lands ' + ([5,6].includes(new Date().getDay()) ? 'Monday' : 'tomorrow') + ' morning.</p>' +
+    '</section>';
+}
+
+function route(){
+  const m = (location.hash || '').match(/^#i(\d{3})(?:-q(\d)(?:-([a-d]))?|-done)?(?![\w-])/);
+  const id = m && QUIZZES[m[1]] ? m[1] : LATEST;
+  const qi = m && m[2] ? Number(m[2]) - 1 : null;
+  const z = QUIZZES[id];
+  if (qi !== null && z.questions[qi]) {
+    const pick = m[3];
+    if (pick && z.questions[qi].choices[pick]) { record(id, qi, pick); resultView(id, qi, pick); } else oneQuestion(id, qi);
+  } else if (m && /-done/.test(location.hash) && QUIZZES[m[1]]) finaleView(id);
+  else quizView(id);
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', route);
+route();
+</script>
+
+</body>
+</html>
