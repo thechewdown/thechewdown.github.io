@@ -81,10 +81,11 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15p
 </div>
 
 <script>
-/* QUIZ DATA. Each weekday run adds its issue here. Link from the email: <page>#i<NNN>-q<N>-<a|b|c> */
+/* QUIZ DATA. Each weekday run adds its issue here, with date = the issue's send date (YYYY-MM-DD). Link from the email: <page>#i<NNN>-q<N>-<a|b|c> */
 const QUIZZES = {
   "003": {
     topic: "Franchising",
+    date: "2026-11-24",
     questions: [
       { q: "A franchised McDonald's sells $1M of food this year. How much of that is McDonald's revenue?",
         choices: { a: "The full $1M", b: "Only the rent, royalties and fees the owner pays it", c: "Nothing, it all stays with the owner" },
@@ -149,13 +150,20 @@ function streakAt(id){
   return n;
 }
 
+/* "Monday" after a Friday issue, or when the reader is on Friday or Saturday; otherwise "tomorrow". No weekend issues. */
+function nextDay(z){
+  const today = new Date().getDay();
+  const issueDay = z.date ? new Date(z.date + 'T12:00:00').getDay() : null;
+  return (issueDay === 5 || today === 5 || today === 6) ? 'Monday' : 'tomorrow';
+}
+
 function finaleView(id){
   const z = QUIZZES[id], a = mem.answers[id] || {};
   document.getElementById('issueTag').textContent = 'No. ' + id + ' · ' + z.topic;
   const total = z.questions.length;
   const right = z.questions.filter((x, i) => a[i + 1] === x.correct).length;
   const missing = z.questions.map((_, i) => i + 1).filter(n => !a[n]);
-  const line = right === total ? 'Clean plate.' : right === 0 ? 'Tomorrow is a new bite.' : 'Half chewed. Not bad.';
+  const line = right === total ? 'Clean plate.' : right === 0 ? 'The next bite is a fresh start.' : 'Half chewed. Not bad.';
   const streak = streakAt(id);
   if (streak > (mem.best || 0)) { mem.best = streak; save(); }
   const ticks = z.questions.map((x, i) => {
@@ -170,7 +178,7 @@ function finaleView(id){
     (missing.length ? '<p class="missing">You skipped ' + missing.map(n => '<a href="#i' + id + '-q' + n + '">Q' + n + '</a>').join(', ') + '. Answer it to count toward your streak.</p>' : '') +
     '<div class="streak"><div class="num">' + streak + '</div><div><p class="t">' + (streak === 1 ? 'issue' : 'issues') + ' in a row</p>' +
     '<p class="s">Finish every quiz to keep it going. Best so far: ' + Math.max(mem.best || 0, streak) + '.</p></div></div>' +
-    '<p class="missing">Next bite lands ' + ([5,6].includes(new Date().getDay()) ? 'Monday' : 'tomorrow') + ' morning.</p>' +
+    '<p class="missing">Next bite lands ' + nextDay(z) + ' morning.</p>' +
     '</section>';
 }
 
