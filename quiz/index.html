@@ -83,6 +83,34 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15p
 <script>
 /* QUIZ DATA. Each weekday run adds its issue here, with date = the issue's send date (YYYY-MM-DD). Link from the email: <page>#i<NNN>-q<N>-<a|b|c> */
 const QUIZZES = {
+  "001": {
+    topic: "Accounts receivable",
+    date: "2026-11-22",
+    questions: [
+      { q: "A customer pays a $2,000 invoice you sent last month. What happens to your revenue this month?",
+        choices: { a: "Up $2,000", b: "Down $2,000", c: "No change" },
+        correct: "c",
+        why: "The revenue counted last month, when you delivered. Today the IOU (accounts receivable) just swaps into cash." },
+      { q: "Sales grew 5% but receivables grew 25%. What's the most likely story?",
+        choices: { a: "Customers are paying slower", b: "Customers are paying faster", c: "The company stopped selling on credit" },
+        correct: "a",
+        why: "IOUs piling up faster than sales usually means slower payers. Looser credit terms or a big sale right before year-end can do it too." }
+    ]
+  },
+  "002": {
+    topic: "Inflation",
+    date: "2026-11-23",
+    questions: [
+      { q: "Gas jumps 20% but everything else stays flat. Is that inflation?",
+        choices: { a: "Yes, prices went up", b: "Not really, one price isn't the general price level", c: "Only if gas is in the CPI" },
+        correct: "b",
+        why: "One price spiking is a price change. Inflation means the general price level rising across the basket." },
+      { q: "The news says CPI inflation is 3%. Why might the Fed say it hasn't hit its goal yet?",
+        choices: { a: "Its 2% goal is measured with PCE, not CPI", b: "The Fed ignores inflation under 5%", c: "CPI only counts food" },
+        correct: "a",
+        why: "The Fed's 2% target uses the PCE price index, which usually runs a little below CPI. 3% CPI isn't the same as 2% PCE." }
+    ]
+  },
   "003": {
     topic: "Franchising",
     date: "2026-11-24",
