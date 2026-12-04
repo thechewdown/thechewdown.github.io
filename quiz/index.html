@@ -360,9 +360,13 @@ const QUIZZES = {
     ]
   }
 };
-/* LATEST = the newest issue whose send date has arrived (so future issues never show early). */
-const TODAY_ISO = new Date().toLocaleDateString("en-CA");
-const LATEST = Object.keys(QUIZZES).filter(k => QUIZZES[k].date <= TODAY_ISO).sort().pop() || "001";
+/* Bare page shows the newest issue that has already gone out, so a scheduled issue's quiz never shows early. */
+const LATEST = (() => {
+  const d = new Date(), today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const ids = Object.keys(QUIZZES).sort();
+  const sent = ids.filter(id => !QUIZZES[id].date || QUIZZES[id].date <= today);
+  return sent.length ? sent[sent.length - 1] : ids[0];
+})();
 
 const view = document.getElementById('view');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -451,7 +455,8 @@ function route(){
   const id = m && QUIZZES[m[1]] ? m[1] : LATEST;
   const qi = m && m[2] ? Number(m[2]) - 1 : null;
   const z = QUIZZES[id];
-  if (qi !== null && z.questions[qi]) {
+  if (m && !QUIZZES[m[1]]) quizView(id);
+  else if (qi !== null && z.questions[qi]) {
     const pick = m[3];
     if (pick && z.questions[qi].choices[pick]) { record(id, qi, pick); resultView(id, qi, pick); } else oneQuestion(id, qi);
   } else if (m && /-done/.test(location.hash) && QUIZZES[m[1]]) finaleView(id);
