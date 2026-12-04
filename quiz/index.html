@@ -85,7 +85,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15p
 const QUIZZES = {
   "001": {
     topic: "Accounts receivable",
-    date: "2026-11-22",
+    date: "2026-12-03",
     questions: [
       { q: "A customer pays a $2,000 invoice you sent last month. What happens to your revenue this month?",
         choices: { a: "Up $2,000", b: "Down $2,000", c: "No change" },
@@ -99,7 +99,7 @@ const QUIZZES = {
   },
   "002": {
     topic: "Inflation",
-    date: "2026-11-23",
+    date: "2026-12-04",
     questions: [
       { q: "Gas jumps 20% but everything else stays flat. Is that inflation?",
         choices: { a: "Yes, prices went up", b: "Not really, one price isn't the general price level", c: "Only if gas is in the CPI" },
@@ -113,7 +113,7 @@ const QUIZZES = {
   },
   "003": {
     topic: "Franchising",
-    date: "2026-11-24",
+    date: "2026-12-07",
     questions: [
       { q: "A franchised McDonald's sells $1M of food this year. How much of that is McDonald's revenue?",
         choices: { a: "The full $1M", b: "Only the rent, royalties and fees the owner pays it", c: "Nothing, it all stays with the owner" },
@@ -126,7 +126,13 @@ const QUIZZES = {
     ]
   }
 };
-const LATEST = "003";
+/* Bare page shows the newest issue that has already gone out, so a scheduled issue's quiz never shows early. */
+const LATEST = (() => {
+  const d = new Date(), today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const ids = Object.keys(QUIZZES).sort();
+  const sent = ids.filter(id => !QUIZZES[id].date || QUIZZES[id].date <= today);
+  return sent.length ? sent[sent.length - 1] : ids[0];
+})();
 
 const view = document.getElementById('view');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -215,7 +221,8 @@ function route(){
   const id = m && QUIZZES[m[1]] ? m[1] : LATEST;
   const qi = m && m[2] ? Number(m[2]) - 1 : null;
   const z = QUIZZES[id];
-  if (qi !== null && z.questions[qi]) {
+  if (m && !QUIZZES[m[1]]) quizView(id);
+  else if (qi !== null && z.questions[qi]) {
     const pick = m[3];
     if (pick && z.questions[qi].choices[pick]) { record(id, qi, pick); resultView(id, qi, pick); } else oneQuestion(id, qi);
   } else if (m && /-done/.test(location.hash) && QUIZZES[m[1]]) finaleView(id);
