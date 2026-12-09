@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Can You Pass a Finance Interview? | The Chewdown</title>
+<meta name="description" content="25 finance interview questions on 25 different concepts. Tap to play, get your score in about 5 minutes. Free from The Chewdown.">
+<meta property="og:title" content="Can You Pass a Finance Interview?">
+<meta property="og:description" content="25 questions, 25 concepts, about 5 minutes. Real companies, real numbers. How many can you get?">
+<meta property="og:image" content="https://thechewdown.github.io/interview/share.png">
+<meta property="og:url" content="https://thechewdown.github.io/interview/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2b2d6e">
+<style>
+:root{--navy:#2b2d6e;--navy2:#3a3d85;--mustard:#ffc845;--cream:#fbf3e2;--tomato:#e2513b;--ink:#1f2430;--muted:#6b6458;--line:#e6dccb;--bg:#f3efe6;--ok:#2f7d4a;
+--sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,Helvetica,Arial,sans-serif}
+html{color-scheme:light}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;
+padding:16px max(14px,env(safe-area-inset-left)) 40px max(14px,env(safe-area-inset-right))}
+.wrap{max-width:560px;margin:0 auto}
+button{font:inherit;cursor:pointer;border:0}
+.hide{display:none!important}
+.card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 1px 0 var(--line)}
+.navy{background:var(--navy);color:#fff}
+.logo{display:block;width:150px;margin:0 auto 6px}
+.kicker{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--mustard);text-align:center;margin:8px 0 6px}
+h1{font-weight:900;font-size:34px;line-height:1.04;letter-spacing:-.02em;text-align:center;margin:0 0 10px}
+h1 span{color:var(--mustard)}
+.sub{text-align:center;color:#e9e6f5;margin:0 auto 14px;max-width:440px}
+.pills{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.pill{background:var(--navy2);border-radius:99px;padding:5px 10px;font-size:12px;font-weight:700}
+.big{display:block;width:100%;background:var(--mustard);color:var(--navy);font-weight:900;font-size:18px;border-radius:99px;padding:15px 18px;text-align:center;text-decoration:none}
+.big.tomato{background:var(--tomato);color:#fff}
+.big.ghost{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+.trust{margin-top:12px;text-align:center;font-size:12px;color:#cfcbe6}
+.perks{display:grid;gap:8px;margin-top:12px}
+.perk{background:#fff;border-radius:14px;padding:12px 14px;font-size:14px}
+.perk b{display:block;color:var(--navy);font-weight:900;font-size:15px}
+/* question */
+.bar{height:8px;background:#e3dccd;border-radius:99px;overflow:hidden;margin:4px 0 12px}
+.bar i{display:block;height:100%;background:var(--tomato);border-radius:99px;transition:width .3s}
+.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:800;margin-bottom:8px}
+.count{color:var(--muted)}
+.concept{color:var(--tomato);letter-spacing:.1em;text-transform:uppercase}
+.lvl{border-radius:99px;padding:2px 9px;font-size:11px}
+.lvl.Starter{background:#e6f0e0;color:#2f5d2a}.lvl.Core{background:var(--cream);color:#8a5a00;border:1px solid var(--mustard)}.lvl.Pro{background:var(--navy);color:var(--mustard)}
+.fav{background:var(--mustard);color:var(--navy);border-radius:99px;padding:2px 9px;font-size:11px}
+.q{font-weight:800;color:var(--navy);font-size:20px;line-height:1.3;margin:0 0 14px}
+.opt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--cream);color:var(--ink);border-radius:14px;padding:13px 14px;margin-bottom:9px;font-size:16px;font-weight:600;border:2px solid transparent;transition:transform .08s}
+.opt:active{transform:scale(.98)}
+.opt .l{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--navy);display:grid;place-items:center;font-weight:900;font-size:13px;color:var(--navy);background:#fff}
+.opt.right{background:#e3f3e7;border-color:var(--ok)}.opt.right .l{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{background:#fde6e2;border-color:var(--tomato)}.opt.wrong .l{background:var(--tomato);border-color:var(--tomato);color:#fff}
+.opt[disabled]{cursor:default}
+.verdict{font-weight:900;font-size:22px;margin:6px 0 8px}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--tomato)}
+.why{background:var(--cream);border-left:4px solid var(--mustard);border-radius:10px;padding:11px 13px;font-size:15px;margin-bottom:10px}
+.why b{color:var(--navy)}
+.ask{font-size:14px;color:var(--navy);margin-top:6px}.ask b{color:var(--tomato)}
+.say{margin-top:8px;font-size:14px;background:#fff;border-radius:8px;padding:8px 10px}
+.locked{position:relative;background:var(--cream);border-radius:10px;padding:12px 13px;margin-bottom:10px;overflow:hidden}
+.locked .blur{filter:blur(5px);user-select:none;color:var(--muted);font-size:14px}
+.locked .lk{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-weight:800;color:var(--navy);font-size:14px;background:rgba(251,243,226,.55)}
+.free{font-size:11px;font-weight:800;color:var(--ok);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+/* results */
+.score{font-weight:900;font-size:76px;line-height:1;text-align:center;letter-spacing:-.03em}
+.score small{font-size:30px;color:#cfcbe6}
+.band{text-align:center;font-weight:900;font-size:22px;color:var(--mustard);margin:6px 0 4px}
+.bandsub{text-align:center;color:#e9e6f5;margin:0 0 14px;font-size:15px}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.levels div{background:var(--navy2);border-radius:12px;padding:9px;text-align:center;font-size:12px;font-weight:700}
+.levels b{display:block;font-size:20px;font-weight:900;color:#fff}
+.share{display:flex;gap:8px}
+.share button{flex:1;background:var(--navy2);color:#fff;border-radius:99px;padding:11px;font-weight:800;font-size:14px}
+.unlock h2{font-weight:900;color:var(--navy);font-size:24px;line-height:1.1;margin:0 0 6px}
+.unlock ul{margin:8px 0 14px;padding-left:20px}.unlock li{margin:3px 0}
+.missed{font-size:14px;color:var(--muted);margin:0 0 12px}
+.small{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+.small a{color:var(--navy)}
+.honor{margin-top:10px;text-align:center}
+.honor button{background:none;color:var(--navy);text-decoration:underline;font-weight:700;font-size:14px}
+.rev{margin-bottom:12px}
+.rev .yours{font-size:13px;margin:4px 0 8px}
+.yours.ok{color:var(--ok)}.yours.no{color:var(--tomato)}
+.foot{font-size:11px;color:var(--muted);text-align:center;margin-top:18px;line-height:1.5}
+.foot a{color:var(--muted)}
+.gap{height:12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:99px;padding:10px 16px;font-weight:700;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- START -->
+<section id="start">
+ <div class="card navy">
+  <img class="logo" src="logo.png" alt="The Chewdown">
+  <div class="kicker">The 25-Question Finance Interview Test</div>
+  <h1>Can You Pass a <span>Finance Interview?</span></h1>
+  <p class="sub">Interviewers don't just ask about your resume. They test whether you actually get how money works. Find your gaps before the interview does.</p>
+  <div class="pills"><span class="pill">25 questions</span><span class="pill">25 concepts</span><span class="pill">~5 min</span><span class="pill">Free</span></div>
+  <button class="big" id="go">Start the test &rarr;</button>
+  <button class="big ghost hide" id="resume" style="margin-top:10px;color:#fff;border-color:#fff">Pick up where you left off</button>
+  <div class="trust">Real companies, real numbers. Every number from SEC filings and federal data.</div>
+ </div>
+ <div class="perks">
+  <div class="perk"><b>Starter to Pro</b>From "what's accounts receivable?" to enterprise value math. Each question is tagged by level.</div>
+  <div class="perk"><b>Apple, Starbucks, Reddit, JPMorgan</b>Real examples you can drop into an answer.</div>
+  <div class="perk"><b>The why, not just the answer</b>See why interviewers ask each one, plus sample answers you can say out loud.</div>
+ </div>
+</section>
+
+<!-- QUESTION -->
+<section id="quiz" class="hide">
+ <div class="bar"><i id="prog"></i></div>
+ <div class="card">
+  <div class="meta"><span class="count" id="count"></span><span class="concept" id="concept"></span><span id="lvl" class="lvl"></span><span id="fav" class="fav hide">&#9733; Interview Favorite</span></div>
+  <p class="q" id="qtext"></p>
+  <div id="opts"></div>
+  <div id="after" class="hide">
+   <div class="verdict" id="verdict"></div>
+   <div id="explain"></div>
+   <button class="big tomato" id="next">Next question &rarr;</button>
+  </div>
+ </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" class="hide">
+ <div class="card navy">
+  <div class="kicker">Your score</div>
+  <div class="score"><span id="sc"></span><small>/25</small></div>
+  <div class="band" id="band"></div>
+  <p class="bandsub" id="bandsub"></p>
+  <div class="levels" id="levels"></div>
+  <div class="share"><button id="shareBtn">Share my score</button><button id="retake">Retake</button></div>
+ </div>
+ <div class="gap"></div>
+ <div class="card unlock" id="unlockCard">
+  <h2>Unlock the why behind all 25</h2>
+  <p class="missed" id="missed"></p>
+  <ul>
+   <li>The explanation and <b>why interviewers ask</b> for every question</li>
+   <li>Sample answers to say out loud for the 3 interview favorites</li>
+   <li>The printable PDF version of the whole test</li>
+   <li>Plus The Chewdown: one finance concept every weekday, explained in about 3 minutes</li>
+  </ul>
+  <div id="embed"><!--EMBED--></div>
+  <div id="fallback">
+   <a class="big tomato" id="subLink" href="https://thechewdown.beehiiv.com/subscribe?utm_source=interview_test&amp;utm_medium=quiz&amp;utm_campaign=interview_test" target="_blank" rel="noopener">Unlock free &rarr;</a>
+   <div class="honor hide" id="honor"><button id="honorBtn">I subscribed, show my answers</button></div>
+  </div>
+  <p class="small">Free. Unsubscribe anytime. <a href="/privacy/">Privacy</a></p>
+ </div>
+ <div id="review" class="hide">
+  <div class="gap"></div>
+  <div class="card">
+   <h2 style="font-weight:900;color:var(--navy);margin:0 0 4px">Your answers, fully chewed</h2>
+   <p class="missed" style="margin-bottom:12px">Read the why on the ones you missed. That's the part interviewers listen for.</p>
+   <a class="big" href="chewdown-interview-test.pdf" target="_blank" rel="noopener" style="margin-bottom:16px">Download the PDF</a>
+   <div id="revList"></div>
+  </div>
+ </div>
+</section>
+
+<p class="foot">&copy; 2026 The Chewdown &middot; <a href="https://thechewdown.beehiiv.com/?utm_source=interview_test">thechewdown.beehiiv.com</a> &middot; <a href="/privacy/">Privacy</a><br>General educational content, not investment, legal, tax or career advice. Written with help from AI and checked against the sources.</p>
+</div>
+
+<script>
+const QS = [{"n": 1, "area": "Accounting", "concept": "Accounts Receivable", "level": "Starter", "fav": false, "q": "Apple ended fiscal 2025 with $39.8B in accounts receivable. What is that money?", "opts": ["Cash sitting in Apple's bank accounts", "Money customers owe Apple for things already sold", "Money Apple owes its suppliers", "Revenue Apple expects to earn next year"], "c": 1, "why": "It's sales Apple already recorded but hasn't collected yet. Money Apple owes its suppliers is accounts payable, the mirror image.", "ask": "It checks that you know profit and cash aren't the same thing.", "say": "", "link": ["From the issue", "Accounts receivable"]}, {"n": 2, "area": "Accounting", "concept": "Gross Margin", "level": "Starter", "fav": false, "q": "Apple's Services business kept a 75.4% gross margin in fiscal 2025. What does gross margin subtract from revenue?", "opts": ["Money spent on stock buybacks", "Every expense, taxes included", "Interest on the company's debt", "Only the direct cost of making or delivering what was sold"], "c": 3, "why": "That direct cost is cost of goods sold. Take out everything else too (salaries, rent, interest, taxes) and you get net margin.", "ask": "Margins are how people compare businesses in one number.", "say": "", "link": ["From the issue", "Gross margin"]}, {"n": 3, "area": "Accounting", "concept": "Deferred Revenue", "level": "Core", "fav": false, "q": "You load $25 onto a Starbucks gift card. How does Starbucks record that $25 right away?", "opts": ["As revenue", "As an expense", "As a liability, called deferred revenue", "It doesn't record anything until you buy a drink"], "c": 2, "why": "Starbucks has your cash but still owes you coffee, so it's a liability. It turns into revenue when you order. Waiting until you order sounds right, but the cash already came in.", "ask": "A sneaky one: it tests whether you get that cash in isn't always revenue.", "say": "", "link": ["From the issue", "Deferred revenue"]}, {"n": 4, "area": "Accounting", "concept": "Depreciation", "level": "Pro", "fav": true, "q": "A company's depreciation goes up by $10. The tax rate is 25%. What happens to its cash?", "opts": ["Down $10", "Down $7.50", "Up $2.50", "No change"], "c": 2, "why": "Net income falls $7.50 ($10 less profit, minus $2.50 in tax savings). Depreciation isn't cash leaving, so you add the $10 back: minus $7.50 plus $10 is up $2.50. The tax savings is the whole trick.", "ask": "The classic technical warm-up. It shows you can link all three statements.", "say": "Net income drops $7.50, because the $10 of depreciation saves $2.50 in tax. On the cash flow statement I add back the full $10, since it's non-cash, so cash goes up $2.50. On the balance sheet, PP&E falls $10 and cash rises $2.50, so assets fall $7.50, and retained earnings fall $7.50. It balances.", "link": ["Coming soon", "Depreciation"]}, {"n": 5, "area": "Accounting", "concept": "The Balance Sheet", "level": "Starter", "fav": false, "q": "Which equation is always true on a balance sheet?", "opts": ["Assets + Liabilities = Equity", "Revenue − Expenses = Assets", "Assets = Liabilities + Shareholders' equity", "Cash = Net income"], "c": 2, "why": "Everything a company owns was paid for by someone: lenders (liabilities) or owners (equity). That's why the two sides always match.", "ask": "If you can't balance this, the rest of the accounting questions fall apart.", "say": "", "link": null}, {"n": 6, "area": "Accounting", "concept": "The Three Statements", "level": "Core", "fav": false, "q": "Net income from the income statement flows into which balance sheet line?", "opts": ["Retained earnings", "Goodwill", "Accounts payable", "Inventory"], "c": 0, "why": "Net income, minus any dividends paid out, piles up in retained earnings. Net income is also the first line of the cash flow statement.", "ask": "It tests whether you see the statements as one connected system.", "say": "", "link": null}, {"n": 7, "area": "Accounting", "concept": "EBITDA", "level": "Core", "fav": false, "q": "EBITDA means earnings before interest, taxes, depreciation and amortization. Why do critics say it can make a company look better than it is?", "opts": ["It includes the CEO's personal income", "It counts each sale twice", "It leaves out all revenue from overseas", "It ignores the money spent on equipment and other long-term assets"], "c": 3, "why": "Depreciation reflects real money spent on planes, servers and factories (capex, short for capital expenditures). Skip it and a company that constantly has to buy new gear looks richer than it is.", "ask": "EBITDA is everywhere in banking and consulting, so expect a follow-up.", "say": "", "link": null}, {"n": 8, "area": "Corporate Finance", "concept": "Buybacks vs. Dividends", "level": "Core", "fav": false, "q": "In April 2024, Alphabet announced a $70B stock buyback and its first-ever dividend ($0.20 a share) on the same day. What's the key difference?", "opts": ["A buyback shrinks the share count; a dividend sends cash to every shareholder", "They're the same thing with different names", "A buyback is a loan from shareholders", "Dividends only go to employees"], "c": 0, "why": "Both hand cash back. A buyback means each remaining share owns a bigger slice. A dividend is a check. Alphabet did both, then spent about $62B on buybacks in 2024.", "ask": "It shows you know how companies pay shareholders back, and you can talk about real companies.", "say": "", "link": ["From the issue", "Stock buybacks"]}, {"n": 9, "area": "Corporate Finance", "concept": "IPOs", "level": "Starter", "fav": false, "q": "Reddit priced its March 2024 IPO (initial public offering) at $34 a share and paid the underwriters $1.70 of each share. Who are the underwriters?", "opts": ["The SEC (Securities and Exchange Commission)", "Reddit's earliest employees", "The banks that run the deal and sell the shares", "The stock exchange"], "c": 2, "why": "The banks organize the IPO, set the price and find buyers. Their cut here was about 5% of the price.", "ask": "Going public is a big deal for any company, and IPOs show up in the news constantly.", "say": "", "link": ["From the issue", "IPOs"]}, {"n": 10, "area": "Corporate Finance", "concept": "Debt vs. Equity", "level": "Core", "fav": false, "q": "Why is debt usually cheaper for a company than equity?", "opts": ["Shareholders are guaranteed a return", "Debt never has to be paid back", "Interest rates are always under 1%", "Lenders get paid first and interest is generally tax-deductible"], "c": 3, "why": "Lenders take less risk than shareholders, so they ask for less, and the tax break shrinks the cost further. Pile on too much debt, though, and the risk climbs for everyone.", "ask": "It's the logic behind how every company decides how to raise money.", "say": "", "link": ["Coming soon", "Leverage and debt"]}, {"n": 11, "area": "Corporate Finance", "concept": "Enterprise Value", "level": "Pro", "fav": true, "q": "A company's equity value is $100M. It has $30M of debt and $10M of cash. What's its enterprise value?", "opts": ["$80M", "$120M", "$140M", "$100M"], "c": 1, "why": "Enterprise value = equity value + debt − cash, so $100M + $30M − $10M = $120M. A buyer takes on the debt and gets the cash.", "ask": "Quick math under pressure, on a concept every valuation uses.", "say": "Enterprise value is equity value plus debt minus cash. So $100 million plus $30 million minus $10 million is $120 million. You add debt because a buyer takes it on, and subtract cash because the buyer gets to keep it.", "link": null}, {"n": 12, "area": "Corporate Finance", "concept": "Valuation: the DCF", "level": "Pro", "fav": false, "q": "In a DCF (discounted cash flow) valuation, what happens to the company's value if the discount rate goes up?", "opts": ["It goes down", "It goes up", "It doesn't change", "It doubles"], "c": 0, "why": "A higher discount rate makes future cash worth less today, so the total shrinks. Small changes in that rate can swing a DCF a lot.", "ask": "It tests whether you get what's actually driving a DCF.", "say": "", "link": null}, {"n": 13, "area": "Markets", "concept": "Short Selling", "level": "Core", "fav": false, "q": "GameStop closed at $19.95 on Jan 12, 2021, and at $347.51 on Jan 27. Who was losing money as the price climbed?", "opts": ["GameStop's employees", "People who owned the stock", "Short sellers", "Nobody, prices only matter when you sell"], "c": 2, "why": "Short sellers borrow shares, sell them and bet on a drop. A stock can only fall to zero, but it can rise without limit, so their losses have no ceiling.", "ask": "It checks that you understand risk, not just returns.", "say": "", "link": ["From the issue", "Short selling"]}, {"n": 14, "area": "Markets", "concept": "Index Funds", "level": "Starter", "fav": false, "q": "What does an S&P 500 index fund do?", "opts": ["Holds the roughly 500 big US companies in the index and rarely trades", "Picks the 50 stocks it thinks will win", "Buys only government bonds", "Guarantees you can't lose money"], "c": 0, "why": "It just copies the list, so fees stay low. An active fund pays people to pick stocks and charges more for it.", "ask": "It's an easy way to check whether you understand how markets work.", "say": "", "link": ["Coming soon", "Index funds and ETFs"]}, {"n": 15, "area": "Markets", "concept": "Bonds and Rates", "level": "Core", "fav": true, "q": "You own a bond that pays 3%. New bonds start paying 5%. What happens to the price of your bond?", "opts": ["It rises", "Your bond starts paying 5% too", "It stays the same", "It falls"], "c": 3, "why": "Nobody pays full price for 3% when 5% is on offer, so your bond's price drops until its yield matches the market. Rates up, prices down.", "ask": "Rates move every market. Knowing this one shows you follow the news.", "say": "Bond prices and rates move in opposite directions. If new bonds pay 5%, nobody pays full price for my 3% bond, so its price falls until its yield matches the market. Longer bonds fall more, because they're locked into the old rate for longer.", "link": null}, {"n": 16, "area": "Markets", "concept": "P/E Ratio", "level": "Core", "fav": false, "q": "A stock trades at $50. Earnings per share are $2.50. What's its P/E (price to earnings) ratio?", "opts": ["12.5", "20", "25", "125"], "c": 1, "why": "$50 ÷ $2.50 = 20. Investors pay $20 for every $1 of yearly profit. A high P/E usually means people expect growth.", "ask": "The most quoted valuation number there is. Expect it in a stock pitch.", "say": "", "link": null}, {"n": 17, "area": "The Economy", "concept": "Inflation", "level": "Starter", "fav": false, "q": "In June 2022, US CPI (consumer price index) inflation hit 9.1%: prices were up 9.1% from a year earlier. If your pay was up 4% over the same year, what happened to your real pay?", "opts": ["It rose about 13%", "It rose about 4%", "It fell, by roughly 5%", "It stayed the same"], "c": 2, "why": "Prices rose faster than your paycheck, so it buys less. That's a pay cut in disguise (Chewdown math: 1.04 ÷ 1.091 is about 0.95).", "ask": "It shows you can turn a headline number into what it means for real people.", "say": "", "link": ["From the issue", "Inflation"]}, {"n": 18, "area": "The Economy", "concept": "The Fed Funds Rate", "level": "Starter", "fav": false, "q": "When inflation runs hot, what does the Fed (Federal Reserve) usually do?", "opts": ["Cuts income taxes", "Raises the federal funds rate", "Lowers interest rates", "Sends people stimulus checks"], "c": 1, "why": "A higher rate makes mortgages, car loans and credit cards pricier, so people borrow and spend less and price growth cools. It works with a lag.", "ask": "Fed moves hit every client, deal and portfolio, so interviewers love a Fed question.", "say": "", "link": ["Coming soon", "The fed funds rate"]}, {"n": 19, "area": "The Economy", "concept": "Supply and Demand", "level": "Starter", "fav": false, "q": "In 2024, bird flu forced the culling of 40.2 million US egg-laying hens and pullets. Cal-Maine Foods' average selling price went from $1.93 a dozen in fiscal 2024 to $3.13 in fiscal 2025. What's the best explanation?", "opts": ["Demand for eggs collapsed", "Cal-Maine sold twice as many eggs", "The government set a higher price", "Supply fell while demand held steady"], "c": 3, "why": "Fewer hens, same breakfast. Cal-Maine sold only about 12% more eggs, so almost all of its jump came from price.", "ask": "Take a real headline and explain it with a basic concept. That's the whole job.", "say": "", "link": ["From the issue", "Supply and demand"]}, {"n": 20, "area": "The Economy", "concept": "GDP", "level": "Starter", "fav": false, "q": "What does GDP (gross domestic product) measure?", "opts": ["The total value of the stock market", "The government's yearly budget", "The total value of final goods and services a country produces in a period", "How much a country exports"], "c": 2, "why": "It's the size of the economy's output. Stocks and the budget are separate things, and exports are only one piece of GDP.", "ask": "Big-picture questions check that you can zoom out from one company.", "say": "", "link": ["Coming soon", "GDP"]}, {"n": 21, "area": "Banking and Your Money", "concept": "How Banks Make Money", "level": "Starter", "fav": false, "q": "JPMorgan Chase earned $95.4B of net interest income in 2025. What is net interest income?", "opts": ["Interest earned on loans and bonds minus interest paid on deposits", "Fees from credit cards and trading", "Profit from selling branches", "Tax refunds"], "c": 0, "why": "It's the spread between what the bank earns and what it pays. Fees count separately as noninterest revenue ($87.0B for JPMorgan in 2025).", "ask": "If you're interviewing at a bank, you should know how it makes money.", "say": "", "link": ["From the issue", "How banks make money"]}, {"n": 22, "area": "Banking and Your Money", "concept": "Deposit Insurance", "level": "Starter", "fav": false, "q": "Up to how much does FDIC (Federal Deposit Insurance Corporation) insurance cover a standard deposit account?", "opts": ["$100,000", "$250,000 per depositor, per bank, per ownership category", "$1 million", "There's no limit"], "c": 1, "why": "$250,000 is the standard limit. Money above it at one bank, in the same ownership category, isn't insured.", "ask": "It's basic banking knowledge, and it comes up any time a bank failure hits the news.", "say": "", "link": ["Coming soon", "Deposit insurance"]}, {"n": 23, "area": "Banking and Your Money", "concept": "Credit Card APR", "level": "Starter", "fav": false, "q": "Card accounts that paid interest averaged a 22.36% rate in Q3 2026 (Fed, preliminary). Carry a $1,000 balance for a year and you'd pay roughly:", "opts": ["$22", "$224", "$2,236", "$0, as long as you make the minimum payment"], "c": 1, "why": "$1,000 × 22.36% is about $224 (simple math; real cards compound, so it's a bit more). Minimum payments keep you in good standing, but interest still piles on.", "ask": "Personal finance shows up in client-facing roles, and it's money you'll actually spend.", "say": "", "link": ["From the issue", "Credit card APR"]}, {"n": 24, "area": "Banking and Your Money", "concept": "Compound Interest", "level": "Starter", "fav": false, "q": "You invest $100 at 10% a year, and the gains stay invested. What do you have after two years?", "opts": ["$110", "$120", "$121", "$200"], "c": 2, "why": "Year one: $110. Year two: 10% of $110 is $11, so $121. The extra $1 is interest earning interest, which is the time value of money at work.", "ask": "The time value of money sits under every DCF, every bond and every loan.", "say": "", "link": null}, {"n": 25, "area": "History", "concept": "The 2008 Financial Crisis", "level": "Core", "fav": false, "q": "Which firm filed for bankruptcy on Sept 15, 2008, in what the FDIC later called the largest financial bankruptcy in US history?", "opts": ["Bear Stearns", "Washington Mutual", "AIG", "Lehman Brothers"], "c": 3, "why": "Lehman's collapse froze markets. Weeks later, in October 2008, Congress approved $700B for TARP (the Troubled Asset Relief Program).", "ask": "Crisis history comes up a lot, and it shows you know why the rules look the way they do.", "say": "", "link": ["From the issue", "The 2008 financial crisis"]}];
+const FREE_WHY = 3; // first N questions show the full why for free
+const KEY = "chewdown_interview_v1";
+const L = "ABCD";
+const $ = id => document.getElementById(id);
+let st = load();
+
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {a:[], unlocked:false}; }catch(e){ return {a:[], unlocked:false}; } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
+function show(id){ ["start","quiz","results"].forEach(s => $(s).classList.toggle("hide", s!==id)); window.scrollTo(0,0); }
+function esc(t){ const d=document.createElement("div"); d.textContent=t; return d.innerHTML; }
+
+// arriving back from the beehiiv form
+const params = new URLSearchParams(location.search);
+if (params.get("unlocked") === "1") { st.unlocked = true; save(); history.replaceState(null, "", location.pathname); }
+
+function whyHTML(q){
+  let h = `<div class="why"><b>${esc(q.concept)}.</b> ${esc(q.why)}<div class="ask"><b>Why they ask:</b> ${esc(q.ask)}</div>`;
+  if (q.say) h += `<div class="say"><b>Say it like this:</b> "${esc(q.say)}"</div>`;
+  return h + `</div>`;
+}
+function lockedHTML(q){
+  return `<div class="locked"><div class="blur">${esc(q.why)} ${esc(q.ask)}</div><div class="lk">&#128274; The why behind this answer unlocks free when you finish the test.</div></div>`;
+}
+
+function render(i){
+  const q = QS[i];
+  $("prog").style.width = (i/QS.length*100)+"%";
+  $("count").textContent = `${i+1} / ${QS.length}`;
+  $("concept").textContent = q.concept;
+  $("lvl").textContent = q.level; $("lvl").className = "lvl "+q.level;
+  $("fav").classList.toggle("hide", !q.fav);
+  $("qtext").textContent = q.q;
+  $("opts").innerHTML = q.opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="l">${L[k]}</span><span>${esc(o)}</span></button>`).join("");
+  $("after").classList.add("hide");
+  document.querySelectorAll(".opt").forEach(b => b.onclick = () => pick(i, +b.dataset.k));
+  if (st.a[i] !== undefined) pick(i, st.a[i], true);
+}
+function pick(i, k, replay){
+  const q = QS[i];
+  if (!replay){ st.a[i] = k; save(); }
+  document.querySelectorAll(".opt").forEach(b => {
+    const n = +b.dataset.k; b.disabled = true;
+    if (n === q.c) b.classList.add("right"); else if (n === k) b.classList.add("wrong");
+  });
+  const ok = k === q.c;
+  $("verdict").className = "verdict " + (ok ? "ok" : "no");
+  $("verdict").textContent = ok ? "Nailed it." : `Not quite. It's ${L[q.c]}.`;
+  const open = st.unlocked || i < FREE_WHY;
+  $("explain").innerHTML = (i < FREE_WHY && !st.unlocked ? `<div class="free">Free preview</div>` : "") + (open ? whyHTML(q) : lockedHTML(q));
+  $("next").textContent = i === QS.length-1 ? "See my score →" : "Next question →";
+  $("next").onclick = () => { if (i+1 < QS.length) render(i+1); else results(); window.scrollTo(0,0); };
+  $("after").classList.remove("hide");
+}
+
+function results(){
+  show("results");
+  const right = QS.filter((q,i)=>st.a[i]===q.c).length;
+  $("sc").textContent = right;
+  let band, sub;
+  if (right >= 22){ band="Fully chewed."; sub="You're interview ready. Seriously."; }
+  else if (right >= 15){ band="Solid."; sub="A few gaps. Fix them before the big day."; }
+  else { band="Room to chew."; sub="No stress. That's exactly what this is for."; }
+  $("band").textContent = band; $("bandsub").textContent = sub;
+  $("levels").innerHTML = ["Starter","Core","Pro"].map(lv=>{
+    const qs = QS.map((q,i)=>[q,i]).filter(([q])=>q.level===lv);
+    const r = qs.filter(([q,i])=>st.a[i]===q.c).length;
+    return `<div><b>${r}/${qs.length}</b>${lv}</div>`;
+  }).join("");
+  const missed = QS.filter((q,i)=>st.a[i]!==undefined && st.a[i]!==q.c).map(q=>q.concept);
+  $("missed").textContent = missed.length ? `You missed ${missed.length}: ${missed.slice(0,6).join(", ")}${missed.length>6?" and more":""}. Here's what you get:` : "A perfect score. Want the why anyway? Here's what you get:";
+  const embedded = $("embed").innerHTML.trim().length > 20 && !$("embed").innerHTML.includes("<!--EMBED-->");
+  $("fallback").classList.toggle("hide", embedded);
+  $("unlockCard").classList.toggle("hide", st.unlocked);
+  $("review").classList.toggle("hide", !st.unlocked);
+  if (st.unlocked) $("revList").innerHTML = QS.map((q,i)=>{
+    const a = st.a[i], ok = a===q.c;
+    return `<div class="rev"><div class="meta"><span class="count">${i+1}</span><span class="concept">${esc(q.concept)}</span><span class="lvl ${q.level}">${q.level}</span></div>
+      <p class="q" style="font-size:17px;margin-bottom:4px">${esc(q.q)}</p>
+      <div class="yours ${ok?"ok":"no"}">${a===undefined?"Skipped":ok?"&#10003; You got it":`&#10007; You picked ${L[a]}`}. Answer: <b>${L[q.c]}. ${esc(q.opts[q.c])}</b></div>${whyHTML(q)}</div>`;
+  }).join("");
+}
+
+$("go").onclick = () => { st.a = []; save(); show("quiz"); render(0); };
+$("retake").onclick = () => { st.a = []; save(); show("quiz"); render(0); };
+$("resume").onclick = () => { const i = st.a.length; if (i >= QS.length) results(); else { show("quiz"); render(i); } };
+$("subLink").onclick = () => setTimeout(()=>$("honor").classList.remove("hide"), 1500);
+$("honorBtn").onclick = () => { st.unlocked = true; save(); results(); };
+$("shareBtn").onclick = async () => {
+  const right = QS.filter((q,i)=>st.a[i]===q.c).length;
+  const text = `I got ${right}/25 on The Chewdown's finance interview test. Can you beat me?`;
+  const url = "https://thechewdown.github.io/interview/?utm_source=share&utm_medium=quiz";
+  try { if (navigator.share) { await navigator.share({title:"Can You Pass a Finance Interview?", text, url}); return; } } catch(e){ return; }
+  try { await navigator.clipboard.writeText(text+" "+url); toast("Copied. Paste it anywhere."); } catch(e){ toast(url); }
+};
+function toast(t){ const d=document.createElement("div"); d.className="toast"; d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),2500); }
+
+// where to land
+if (st.a.filter(x=>x!==undefined).length >= QS.length) results();
+else if (st.a.length > 0) $("resume").classList.remove("hide");
+</script>
+</body>
+</html>
