@@ -99,7 +99,7 @@ h1 span{color:var(--mustard)}
   <div class="kicker">The 25-Question Finance Interview Test</div>
   <h1>Can You Pass a <span>Finance Interview?</span></h1>
   <p class="sub">Interviewers don't just ask about your resume. They test whether you actually get how money works. Find your gaps before the interview does.</p>
-  <div class="pills"><span class="pill">25 questions</span><span class="pill">25 concepts</span><span class="pill">~5 min</span><span class="pill">Free</span></div>
+  <div class="pills"><span class="pill">25 questions</span><span class="pill">25 concepts</span><span class="pill">~5 min</span><span class="pill">Pass mark 21/25</span></div>
   <button class="big" id="go">Start the test &rarr;</button>
   <button class="big ghost hide" id="resume" style="margin-top:10px;color:#fff;border-color:#fff">Pick up where you left off</button>
   <div class="trust">Real companies, real numbers. Every number from SEC filings and federal data.</div>
@@ -228,9 +228,9 @@ function results(){
   const right = QS.filter((q,i)=>st.a[i]===q.c).length;
   $("sc").textContent = right;
   let band, sub;
-  if (right >= 22){ band="Fully chewed."; sub="You're interview ready. Seriously."; }
-  else if (right >= 15){ band="Solid."; sub="A few gaps. Fix them before the big day."; }
-  else { band="Room to chew."; sub="No stress. That's exactly what this is for."; }
+  if (right >= 21){ band="You passed. Fully chewed."; sub="The pass mark is 21/25, and you cleared it. You're interview ready."; }
+  else if (right >= 15){ band=`So close. ${21-right} more to pass.`; sub="The pass mark is 21/25. Fix your gaps before the big day."; }
+  else { band="Not a pass. Yet."; sub="The pass mark is 21/25. No stress, that's exactly what this is for."; }
   $("band").textContent = band; $("bandsub").textContent = sub;
   $("levels").innerHTML = ["Starter","Core","Pro"].map(lv=>{
     const qs = QS.map((q,i)=>[q,i]).filter(([q])=>q.level===lv);
@@ -258,7 +258,7 @@ $("subLink").onclick = () => setTimeout(()=>$("honor").classList.remove("hide"),
 $("honorBtn").onclick = () => { st.unlocked = true; save(); results(); };
 $("shareBtn").onclick = async () => {
   const right = QS.filter((q,i)=>st.a[i]===q.c).length;
-  const text = `I got ${right}/25 on The Chewdown's finance interview test. Can you beat me?`;
+  const text = right >= 21 ? `I passed The Chewdown's finance interview test with ${right}/25. The pass mark is 21. Can you pass it?` : `I got ${right}/25 on The Chewdown's finance interview test. The pass mark is 21. Can you pass it?`;
   const url = "https://thechewdown.github.io/interview/?utm_source=share&utm_medium=quiz";
   try { if (navigator.share) { await navigator.share({title:"Can You Pass a Finance Interview?", text, url}); return; } } catch(e){ return; }
   try { await navigator.clipboard.writeText(text+" "+url); toast("Copied. Paste it anywhere."); } catch(e){ toast(url); }
