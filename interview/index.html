@@ -86,6 +86,20 @@ h1 span{color:var(--mustard)}
 .foot{font-size:11px;color:var(--muted);text-align:center;margin-top:18px;line-height:1.5}
 .foot a{color:var(--muted)}
 .gap{height:12px}
+.qtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
+.qtop button{background:#fff;color:var(--navy);border-radius:99px;padding:8px 14px;font-weight:800;font-size:14px;border:2px solid var(--line)}
+.qtop button[disabled]{opacity:.35;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;background:#fff;border-radius:14px;padding:12px;margin-bottom:10px}
+.grid button{height:40px;border-radius:10px;font-weight:800;font-size:14px;background:var(--cream);color:var(--muted)}
+.grid button.r{background:#e3f3e7;color:var(--ok)}.grid button.w{background:#fde6e2;color:var(--tomato)}
+.grid button.cur{outline:3px solid var(--navy);outline-offset:1px}
+.grid button[disabled]{opacity:.35;cursor:default}
+.shot{position:fixed;inset:0;background:rgba(20,21,40,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;z-index:9}
+.shot img{max-width:min(360px,90vw);max-height:70vh;border-radius:14px}
+.shot p{color:#fff;margin:0;text-align:center;font-size:14px}
+.shot .row{display:flex;gap:8px}
+.shot .row a,.shot .row button{background:var(--mustard);color:var(--navy);font-weight:900;border-radius:99px;padding:10px 18px;text-decoration:none;font-size:15px}
+.shot .row button.x{background:#fff}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:99px;padding:10px 16px;font-weight:700;font-size:14px}
 </style>
 </head>
@@ -114,6 +128,8 @@ h1 span{color:var(--mustard)}
 <!-- QUESTION -->
 <section id="quiz" class="hide">
  <div class="bar"><i id="prog"></i></div>
+ <div class="qtop"><button id="back">&larr; Back</button><button id="toggle" aria-expanded="false">All questions &#9662;</button></div>
+ <div class="grid hide" id="grid"></div>
  <div class="card">
   <div class="meta"><span class="count" id="count"></span><span class="concept" id="concept"></span><span id="lvl" class="lvl"></span><span id="fav" class="fav hide">&#9733; Interview Favorite</span></div>
   <p class="q" id="qtext"></p>
@@ -204,7 +220,20 @@ function render(i){
   $("opts").innerHTML = q.opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="l">${L[k]}</span><span>${esc(o)}</span></button>`).join("");
   $("after").classList.add("hide");
   document.querySelectorAll(".opt").forEach(b => b.onclick = () => pick(i, +b.dataset.k));
+  cur = i;
+  $("back").disabled = i === 0;
+  drawGrid();
   if (st.a[i] !== undefined) pick(i, st.a[i], true);
+}
+let cur = 0;
+function furthest(){ let f = 0; while (f < QS.length && st.a[f] !== undefined) f++; return f; }
+function drawGrid(){
+  const f = furthest();
+  $("grid").innerHTML = QS.map((q,i)=>{
+    const a = st.a[i], cls = a===undefined ? "" : (a===q.c ? "r" : "w");
+    return `<button class="${cls}${i===cur?" cur":""}" data-i="${i}" ${i>f?"disabled":""} aria-label="Question ${i+1}">${i+1}</button>`;
+  }).join("");
+  $("grid").querySelectorAll("button").forEach(b => b.onclick = () => { render(+b.dataset.i); });
 }
 function pick(i, k, replay){
   const q = QS[i];
@@ -213,6 +242,7 @@ function pick(i, k, replay){
     const n = +b.dataset.k; b.disabled = true;
     if (n === q.c) b.classList.add("right"); else if (n === k) b.classList.add("wrong");
   });
+  drawGrid();
   const ok = k === q.c;
   $("verdict").className = "verdict " + (ok ? "ok" : "no");
   $("verdict").textContent = ok ? "Nailed it." : `Not quite. It's ${L[q.c]}.`;
@@ -251,6 +281,8 @@ function results(){
   }).join("");
 }
 
+$("back").onclick = () => { if (cur > 0) render(cur-1); };
+$("toggle").onclick = () => { const g=$("grid"), open=g.classList.toggle("hide")===false; $("toggle").setAttribute("aria-expanded", open); $("toggle").innerHTML = open ? "Hide questions &#9652;" : "All questions &#9662;"; };
 $("go").onclick = () => { st.a = []; save(); show("quiz"); render(0); };
 $("retake").onclick = () => { st.a = []; save(); show("quiz"); render(0); };
 $("resume").onclick = () => { const i = st.a.length; if (i >= QS.length) results(); else { show("quiz"); render(i); } };
@@ -258,11 +290,51 @@ $("subLink").onclick = () => setTimeout(()=>$("honor").classList.remove("hide"),
 $("honorBtn").onclick = () => { st.unlocked = true; save(); results(); };
 $("shareBtn").onclick = async () => {
   const right = QS.filter((q,i)=>st.a[i]===q.c).length;
-  const text = right >= 21 ? `I hit the goal on The Chewdown's finance interview test: ${right}/25. The goal is 21. Can you hit it?` : `I got ${right}/25 on The Chewdown's finance interview test. The goal is 21. Can you hit it?`;
   const url = "https://thechewdown.github.io/interview/?utm_source=share&utm_medium=quiz";
-  try { if (navigator.share) { await navigator.share({title:"Can You Pass a Finance Interview?", text, url}); return; } } catch(e){ return; }
-  try { await navigator.clipboard.writeText(text+" "+url); toast("Copied. Paste it anywhere."); } catch(e){ toast(url); }
+  const text = right >= 21 ? `I hit the goal on The Chewdown's finance interview test: ${right}/25. Can you hit 21?` : `I got ${right}/25 on The Chewdown's finance interview test. The goal is 21. Can you hit it?`;
+  let blob;
+  try { blob = await scoreImage(right); } catch(e) { blob = null; }
+  if (blob) {
+    const file = new File([blob], "my-chewdown-score.png", {type:"image/png"});
+    try { if (navigator.canShare && navigator.canShare({files:[file]})) { await navigator.share({files:[file], text: text+" "+url}); return; } } catch(e){ if (e && e.name === "AbortError") return; }
+    showShot(blob, text+" "+url); return;
+  }
+  try { await navigator.clipboard.writeText(text+" "+url); toast("Link copied. Paste it anywhere."); } catch(e){ toast(url); }
 };
+const LOGO = new Image(); LOGO.src = "logo.png";
+async function scoreImage(right){
+  const W=1080,H=1350,c=document.createElement("canvas"); c.width=W; c.height=H; const x=c.getContext("2d");
+  const F='-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif';
+  x.fillStyle="#2b2d6e"; x.fillRect(0,0,W,H);
+  x.fillStyle="#e2513b"; x.fillRect(0,H-24,W,24);
+  try { if (!LOGO.complete) await new Promise((r,j)=>{LOGO.onload=r;LOGO.onerror=j;}); const lw=420, lh=lw*LOGO.height/LOGO.width; x.drawImage(LOGO,(W-lw)/2,90,lw,lh); } catch(e){}
+  x.textAlign="center";
+  x.fillStyle="#ffc845"; x.font=`800 34px ${F}`; x.fillText("MY FINANCE INTERVIEW TEST SCORE", W/2, 330);
+  x.font=`900 300px ${F}`; const nw=x.measureText(String(right)).width; x.font=`900 110px ${F}`; const sw=x.measureText("/25").width;
+  const sx=(W-(nw+12+sw))/2; x.textAlign="left";
+  x.fillStyle="#fff"; x.font=`900 300px ${F}`; x.fillText(String(right), sx, 640);
+  x.fillStyle="#cfcbe6"; x.font=`900 110px ${F}`; x.fillText("/25", sx+nw+12, 640); x.textAlign="center";
+  x.fillStyle="#ffc845"; x.font=`900 64px ${F}`; x.fillText($("band").textContent, W/2, 760);
+  x.fillStyle="#e9e6f5"; x.font=`500 38px ${F}`; x.fillText("The goal is 21/25.", W/2, 820);
+  ["Starter","Core","Pro"].forEach((lv,k)=>{
+    const qs=QS.map((q,i)=>[q,i]).filter(([q])=>q.level===lv), r=qs.filter(([q,i])=>st.a[i]===q.c).length;
+    const bw=280,bh=170,gx=(W-3*bw-2*30)/2+k*(bw+30),gy=890;
+    x.fillStyle="#3a3d85"; roundRect(x,gx,gy,bw,bh,28); x.fill();
+    x.fillStyle="#fff"; x.font=`900 72px ${F}`; x.fillText(`${r}/${qs.length}`, gx+bw/2, gy+95);
+    x.fillStyle="#cfcbe6"; x.font=`700 34px ${F}`; x.fillText(lv, gx+bw/2, gy+145);
+  });
+  x.fillStyle="#fff"; x.font=`900 50px ${F}`; x.fillText("Can you beat me?", W/2, 1175);
+  x.fillStyle="#ffc845"; x.font=`700 38px ${F}`; x.fillText("thechewdown.github.io/interview", W/2, 1240);
+  return await new Promise(r=>c.toBlob(r,"image/png"));
+}
+function roundRect(x,a,b,w,h,r){ x.beginPath(); x.moveTo(a+r,b); x.arcTo(a+w,b,a+w,b+h,r); x.arcTo(a+w,b+h,a,b+h,r); x.arcTo(a,b+h,a,b,r); x.arcTo(a,b,a+w,b,r); x.closePath(); }
+function showShot(blob, msg){
+  const u = URL.createObjectURL(blob), d = document.createElement("div"); d.className="shot";
+  d.innerHTML = `<img alt="My score card" src="${u}"><p>Save the image and post it. Long-press on a phone.</p><div class="row"><a href="${u}" download="my-chewdown-score.png">Save image</a><button id="cpy">Copy link</button><button class="x" id="cls">Close</button></div>`;
+  document.body.appendChild(d);
+  d.querySelector("#cls").onclick = () => { d.remove(); URL.revokeObjectURL(u); };
+  d.querySelector("#cpy").onclick = async () => { try { await navigator.clipboard.writeText(msg); toast("Link copied."); } catch(e){ toast(msg); } };
+}
 function toast(t){ const d=document.createElement("div"); d.className="toast"; d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),2500); }
 
 // where to land
