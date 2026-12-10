@@ -79,6 +79,10 @@ h1 span{color:var(--mustard)}
 .small{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
 .small a{color:var(--navy)}
 .honor{margin-top:10px;text-align:center}
+#embed{min-height:0}
+#fallback.alt{text-align:center;margin-top:6px}
+#fallback.alt .big{display:inline;background:none;color:var(--navy);text-decoration:underline;font-size:14px;font-weight:700;padding:0;box-shadow:none;border:0}
+#fallback.alt .big::before{content:"Form not loading? "}
 .honor button{background:none;color:var(--navy);text-decoration:underline;font-weight:700;font-size:14px}
 .rev{margin-bottom:12px}
 .rev .yours{font-size:13px;margin:4px 0 8px}
@@ -162,7 +166,7 @@ h1 span{color:var(--mustard)}
    <li>The printable PDF version of the whole test</li>
    <li>Plus The Chewdown: one finance concept every weekday, explained in about 3 minutes</li>
   </ul>
-  <div id="embed"><!--EMBED--></div>
+  <div id="embed"><script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="2f3ba5e9-d64a-4e2d-bb4d-eb0b082936c0"></script></div>
   <div id="fallback">
    <a class="big tomato" id="subLink" href="https://thechewdown.beehiiv.com/subscribe?utm_source=interview_test&amp;utm_medium=quiz&amp;utm_campaign=interview_test" target="_blank" rel="noopener">Unlock free &rarr;</a>
    <div class="honor hide" id="honor"><button id="honorBtn">I subscribed, show my answers</button></div>
@@ -269,8 +273,8 @@ function results(){
   }).join("");
   const missed = QS.filter((q,i)=>st.a[i]!==undefined && st.a[i]!==q.c).map(q=>q.concept);
   $("missed").textContent = missed.length ? `You missed ${missed.length}: ${missed.slice(0,6).join(", ")}${missed.length>6?" and more":""}. Here's what you get:` : "A perfect score. Want the why anyway? Here's what you get:";
-  const embedded = $("embed").innerHTML.trim().length > 20 && !$("embed").innerHTML.includes("<!--EMBED-->");
-  $("fallback").classList.toggle("hide", embedded);
+  const embedded = !!$("embed").querySelector("script,iframe");
+  $("fallback").classList.toggle("alt", embedded);
   $("unlockCard").classList.toggle("hide", st.unlocked);
   $("review").classList.toggle("hide", !st.unlocked);
   if (st.unlocked) $("revList").innerHTML = QS.map((q,i)=>{
