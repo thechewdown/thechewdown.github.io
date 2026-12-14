@@ -34,6 +34,7 @@ input[type=email]:focus{border-color:var(--mustard)}
 button{font:inherit;cursor:pointer;border:0}
 .big{display:block;width:100%;background:var(--mustard);color:var(--navy);font-weight:900;font-size:18px;border-radius:99px;padding:15px 18px;text-align:center;text-decoration:none}
 .big[disabled]{opacity:.7;cursor:wait}
+.cap{display:flex;justify-content:center;min-height:78px}
 .err{color:#ffd0c7;font-size:14px;text-align:center;min-height:0;margin:0}
 .fine{margin:12px 0 0;text-align:center;font-size:12px;color:#cfcbe6}
 .fine a{color:#cfcbe6}
@@ -62,10 +63,11 @@ button{font:inherit;cursor:pointer;border:0}
   <div id="formBox">
    <form id="f" novalidate>
     <input type="email" id="email" name="email" placeholder="you@email.com" autocomplete="email" inputmode="email" aria-label="Email address" required>
+    <div class="cap" id="cap"></div>
     <button class="big" id="btn" type="submit">Get the next bite &rarr;</button>
     <p class="err hide" id="err" role="alert"></p>
    </form>
-   <p class="fine">Free. Unsubscribe anytime. <a href="/privacy/">Privacy</a></p>
+   <p class="fine">Free. Unsubscribe anytime. <a href="/privacy/">Privacy</a> &middot; Protected by reCAPTCHA (Google <a href="https://policies.google.com/privacy">Privacy</a> &amp; <a href="https://policies.google.com/terms">Terms</a>)</p>
   </div>
   <div id="doneBox" class="done hide" aria-live="polite">
    <div class="tick">&#10003;</div>
@@ -86,11 +88,12 @@ button{font:inherit;cursor:pointer;border:0}
 <script src="/js/signup.js"></script>
 <script>
 const $ = id => document.getElementById(id);
+let cap; chewMountCaptcha($("cap")).then(id => cap = id);
 $("f").addEventListener("submit", async ev => {
   ev.preventDefault();
   $("err").classList.add("hide");
   $("btn").disabled = true; $("btn").textContent = "Adding you...";
-  const r = await chewSignup($("email").value, "site");
+  const r = await chewSignup($("email").value, "site", cap);
   $("btn").disabled = false; $("btn").innerHTML = "Get the next bite &rarr;";
   if (!r.ok) { $("err").textContent = r.msg; $("err").classList.remove("hide"); return; }
   $("formBox").classList.add("hide"); $("doneBox").classList.remove("hide");

@@ -82,6 +82,7 @@ h1 span{color:var(--mustard)}
 #unlockForm input{width:100%;font:inherit;font-size:17px;border:2px solid var(--line);border-radius:99px;padding:14px 18px;background:#fff;color:var(--ink);outline:none}
 #unlockForm input:focus{border-color:var(--navy)}
 #unlockForm .big[disabled]{opacity:.7;cursor:wait}
+.ucap{display:flex;justify-content:center;min-height:78px}
 .uerr{color:var(--tomato);font-size:14px;font-weight:700;text-align:center;margin:0}
 .rev{margin-bottom:12px}
 .rev .yours{font-size:13px;margin:4px 0 8px}
@@ -167,10 +168,11 @@ h1 span{color:var(--mustard)}
   </ul>
   <form id="unlockForm" novalidate>
    <input type="email" id="uemail" placeholder="you@email.com" autocomplete="email" inputmode="email" aria-label="Email address" required>
+   <div class="ucap" id="ucap"></div>
    <button class="big tomato" id="ubtn" type="submit">Unlock free &rarr;</button>
    <p class="uerr hide" id="uerr" role="alert"></p>
   </form>
-  <p class="small">Free. Unsubscribe anytime. <a href="/privacy/">Privacy</a></p>
+  <p class="small">Free. Unsubscribe anytime. <a href="/privacy/">Privacy</a> &middot; Protected by reCAPTCHA (Google <a href="https://policies.google.com/privacy">Privacy</a> &amp; <a href="https://policies.google.com/terms">Terms</a>)</p>
  </div>
  <div id="review" class="hide">
   <div class="gap"></div>
@@ -230,6 +232,7 @@ function render(i){
   if (st.a[i] !== undefined) pick(i, st.a[i], true);
 }
 let cur = 0;
+let ucap; // reCAPTCHA widget on the unlock card, drawn the first time the score shows
 function furthest(){ let f = 0; while (f < QS.length && st.a[f] !== undefined) f++; return f; }
 function drawGrid(){
   const f = furthest();
@@ -274,6 +277,7 @@ function results(){
   const missed = QS.filter((q,i)=>st.a[i]!==undefined && st.a[i]!==q.c).map(q=>q.concept);
   $("missed").textContent = missed.length ? `You missed ${missed.length}: ${missed.slice(0,6).join(", ")}${missed.length>6?" and more":""}. Here's what you get:` : "A perfect score. Want the why anyway? Here's what you get:";
   $("unlockCard").classList.toggle("hide", st.unlocked);
+  if (!st.unlocked && ucap === undefined) { ucap = null; chewMountCaptcha($("ucap")).then(id => ucap = id); }
   $("review").classList.toggle("hide", !st.unlocked);
   if (st.unlocked) $("revList").innerHTML = QS.map((q,i)=>{
     const a = st.a[i], ok = a===q.c;
@@ -292,7 +296,7 @@ $("unlockForm").addEventListener("submit", async ev => {
   ev.preventDefault();
   $("uerr").classList.add("hide");
   $("ubtn").disabled = true; $("ubtn").textContent = "Unlocking...";
-  const r = await chewSignup($("uemail").value, "interview");
+  const r = await chewSignup($("uemail").value, "interview", ucap === null ? undefined : ucap);
   $("ubtn").disabled = false; $("ubtn").innerHTML = "Unlock free &rarr;";
   if (!r.ok) { $("uerr").textContent = r.msg; $("uerr").classList.remove("hide"); return; }
   st.unlocked = true; save(); results(); toast("You're in. Your answers are unlocked below.");
